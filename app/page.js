@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 /* ── translations live OUTSIDE the component so they're never undefined ── */
@@ -132,57 +133,7 @@ export default function Home() {
       <div style={orbStyle("#7c4dff", "180px", "60%", "70%")} />
       <div style={orbStyle("#00d4ff", "140px", "40%", "40%")} />
 
-      {/* NAVBAR */}
-      <nav
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "22px 50px",
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-          backdropFilter: "blur(18px)",
-          background: dark ? "rgba(10,10,15,0.45)" : "rgba(255,255,255,0.72)",
-          borderBottom: dark
-            ? "1px solid rgba(255,255,255,0.05)"
-            : "1px solid rgba(0,0,0,0.05)",
-          boxShadow: dark
-            ? "0 4px 30px rgba(0,0,0,0.25)"
-            : "0 4px 20px rgba(0,0,0,0.06)",
-        }}
-      >
-        {/* LOGO */}
-        <h2
-          style={{
-            fontWeight: 900,
-            color: "#ff2d55",
-            letterSpacing: 1,
-            fontSize: 20,
-            cursor: "pointer",
-          }}
-        >
-          REDORA
-        </h2>
-
-        {/* NAV LINKS */}
-        <div style={{ display: "flex", gap: 30, alignItems: "center", fontWeight: 600 }}>
-          <a style={{ color: "#ff2d55", cursor: "pointer", transition: "0.3s", textDecoration: "none" }}>
-            {t.nav.home}
-          </a>
-
-          {[t.nav.donors, t.nav.about, t.nav.login].map((label) => (
-            <a
-              key={label}
-              style={{ color: dark ? "#ffffff" : "#111827", cursor: "pointer", transition: "0.3s", textDecoration: "none" }}
-              onMouseEnter={(e) => { e.target.style.color = "#ff2d55"; }}
-              onMouseLeave={(e) => { e.target.style.color = dark ? "#ffffff" : "#111827"; }}
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-      </nav>
+    
 
       {/* HERO */}
       <section
@@ -246,37 +197,55 @@ export default function Home() {
         </div>
 
         {/* CTA BUTTONS */}
-        <div
-          style={{ marginTop: 30, display: "flex", justifyContent: "center", gap: 18, flexWrap: "wrap" }}
-        >
-          <button
-            style={primaryBtn}
-            onMouseEnter={(e) => {
-              e.target.style.transform = "translateY(-3px) scale(1.03)";
-              e.target.style.boxShadow = "0 15px 35px rgba(255,45,85,0.45)";
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.transform = "translateY(0)";
-              e.target.style.boxShadow = "0 10px 25px rgba(255,45,85,0.3)";
-            }}
-          >
-            {t.cta1}
-          </button>
+<div
+  style={{
+    marginTop: 30,
+    display: "flex",
+    justifyContent: "center",
+    gap: 18,
+    flexWrap: "wrap",
+  }}
+>
+  {/* FIND DONOR BUTTON */}
+  <button
+    style={primaryBtn}
+    onMouseEnter={(e) => {
+      e.target.style.transform = "translateY(-3px) scale(1.03)";
+      e.target.style.boxShadow =
+        "0 15px 35px rgba(255,45,85,0.45)";
+    }}
+    onMouseLeave={(e) => {
+      e.target.style.transform = "translateY(0)";
+      e.target.style.boxShadow =
+        "0 10px 25px rgba(255,45,85,0.3)";
+    }}
+  >
+    {t.cta1}
+  </button>
 
-          <button
-            style={primaryBtn}
-            onMouseEnter={(e) => {
-              e.target.style.transform = "translateY(-3px) scale(1.03)";
-              e.target.style.boxShadow = "0 15px 35px rgba(255,45,85,0.45)";
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.transform = "translateY(0)";
-              e.target.style.boxShadow = "0 10px 25px rgba(255,45,85,0.3)";
-            }}
-          >
-            {t.cta2}
-          </button>
-        </div>
+  {/* REGISTER BUTTON */}
+  <Link
+    href="/register"
+    style={{ textDecoration: "none" }}
+  >
+    <button
+      style={primaryBtn}
+      onMouseEnter={(e) => {
+        e.target.style.transform =
+          "translateY(-3px) scale(1.03)";
+        e.target.style.boxShadow =
+          "0 15px 35px rgba(255,45,85,0.45)";
+      }}
+      onMouseLeave={(e) => {
+        e.target.style.transform = "translateY(0)";
+        e.target.style.boxShadow =
+          "0 10px 25px rgba(255,45,85,0.3)";
+      }}
+    >
+      {t.cta2}
+    </button>
+  </Link>
+</div>
       </section>
 
       {/* STATS SECTION */}
