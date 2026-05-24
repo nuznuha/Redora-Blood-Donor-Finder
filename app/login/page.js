@@ -1,10 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { useContext } from "react";
+import { UIContext } from "../context/UIContext";
+
 export default function LoginPage() {
+  const { dark, fontSize, lang } =
+  useContext(UIContext);
   return (
     <div
       style={{
-        minHeight: "100vh",
-        background: "#0b0f1a",
+        
+        background: dark ? "#0b0f1a" : "#f4f4f4",
         position: "relative",
         overflow: "hidden",
         display: "flex",
@@ -46,8 +53,8 @@ export default function LoginPage() {
       <div style={{ zIndex: 2 }}>
         <h1
           style={{
-            color: "white",
-            fontSize: "72px",
+            color: dark ? "white" : "#111",
+            fontSize: fontSize + 8,
             fontWeight: "700",
             marginBottom: "40px",
           }}
@@ -66,8 +73,8 @@ export default function LoginPage() {
     >
           <p
             style={{
-              color: "white",
-              fontSize: "20px",
+              color: dark ? "white" : "#111",
+              fontSize: fontSize + 4,
               fontStyle: "italic",
               margin: 0,
               fontWeight: "600",
@@ -94,7 +101,7 @@ export default function LoginPage() {
         <h2
           style={{
             color: "#ff2d55",
-            fontSize: "34px",
+            fontSize: fontSize + 4,
             textAlign: "center",
             marginBottom: "5px",
           }}
@@ -104,11 +111,11 @@ export default function LoginPage() {
 
         <p
           style={{
-            color: "white",
+            color: dark ? "white" : "#111",
             textAlign: "center",
             fontStyle: "italic",
             marginBottom: "40px",
-            fontSize: "24px",
+            fontSize: fontSize + 4,
           }}
         >
           Glad You're Back!
@@ -146,7 +153,7 @@ export default function LoginPage() {
 
         <p
   style={{
-    color: "white",
+    color: dark ? "white" : "#111",
     textAlign: "center",
     marginTop: "25px",
   }}
@@ -171,24 +178,24 @@ export default function LoginPage() {
 
 const inputStyle = {
   width: "100%",
-  height: "60px",
+  height: "52px",
   marginBottom: "24px",
   borderRadius: "12px",
   border: "none",
-  paddingLeft: "20px",
+  paddingLeft: "16px",
   background: "#34344A",
-  color: "white",
-  fontSize: "20px",
+  color: dark ? "white" : "#111",
+  fontSize: fontSize + 4,
 };
 
 const buttonStyle = {
   width: "100%",
-  height: "60px",
+  height: "52px",
   border: "none",
-  borderRadius: "12px",
+  borderRadius: "10px",
   background: "linear-gradient(90deg,#8E2239,#ff1a5f)",
-  color: "white",
-  fontSize: "20px",
+  color: dark ? "white" : "#111",
+  fontSize: fontSize + 4,
   fontWeight: "700",
   cursor: "pointer",
 };

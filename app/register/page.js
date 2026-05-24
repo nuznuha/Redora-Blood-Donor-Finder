@@ -3,7 +3,7 @@ export default function RegisterPage() {
   return (
     <div
       style={{
-        minHeight: "100vh",
+        
         background: "#0b0f1a",
         position: "relative",
         overflow: "hidden",
@@ -153,20 +153,20 @@ const inputStyle = {
   marginBottom: "24px",
   borderRadius: "12px",
   border: "none",
-  paddingLeft: "20px",
+  paddingLeft: "16px",
   background: "#34344A",
   color: "white",
-  fontSize: "20px",
+  fontSize: "17px",
 };
 
 const buttonStyle = {
   width: "100%",
-  height: "60px",
+  height: "52px",
   border: "none",
-  borderRadius: "12px",
+  borderRadius: "10px",
   background: "linear-gradient(90deg,#8E2239,#ff1a5f)",
   color: "white",
-  fontSize: "22px",
+  fontSize: "17px",
   fontWeight: "700",
   cursor: "pointer",
 };

@@ -2,16 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useContext } from "react";
+import { UIContext } from "../context/UIContext";
 
 export default function Navbar() {
-
   const pathname = usePathname();
+  const ctx = useContext(UIContext);
+
+  const dark = ctx?.dark ?? true;
+
+  const isAuthPage =
+    pathname === "/login" || pathname === "/register";
 
   const navStyle = {
-    color: "white",
     textDecoration: "none",
     transition: "0.3s",
     fontWeight: "600",
+    color: dark ? "white" : "#111827",
   };
 
   return (
@@ -20,14 +27,26 @@ export default function Navbar() {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        padding: "22px 50px",
+        padding: "16px 50px",
         position: "sticky",
         top: 0,
         zIndex: 1000,
         backdropFilter: "blur(18px)",
-        background: "rgba(10,10,30,0.55)",
-        borderBottom: "1px solid rgba(255,255,255,0.05)",
-        boxShadow: "0 4px 25px rgba(0,0,0,0.35)",
+
+        /* FIXED */
+        background: isAuthPage
+          ? "rgba(10,10,30,0.55)"
+          : dark
+          ? "rgba(10,10,30,0.55)"
+          : "rgba(255,255,255,0.75)",
+
+        borderBottom: dark
+          ? "1px solid rgba(255,255,255,0.05)"
+          : "1px solid rgba(0,0,0,0.08)",
+
+        boxShadow: dark
+          ? "0 4px 25px rgba(0,0,0,0.35)"
+          : "0 4px 20px rgba(0,0,0,0.08)",
       }}
     >
       {/* LOGO */}
@@ -55,23 +74,21 @@ export default function Navbar() {
           href="/"
           style={{
             ...navStyle,
-            color: pathname === "/" ? "#ff2d55" : "white",
+            color: pathname === "/"
+              ? "#ff2d55"
+              : dark
+              ? "white"
+              : "#111827",
           }}
         >
           Home
         </Link>
 
-        <Link
-          href="/donor"
-          style={navStyle}
-        >
+        <Link href="/donor" style={navStyle}>
           Donor
         </Link>
 
-        <Link
-          href="/about"
-          style={navStyle}
-        >
+        <Link href="/about" style={navStyle}>
           About
         </Link>
 
@@ -83,7 +100,9 @@ export default function Navbar() {
               pathname === "/login" ||
               pathname === "/register"
                 ? "#ff2d55"
-                : "white",
+                : dark
+                ? "white"
+                : "#111827",
           }}
         >
           Login

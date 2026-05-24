@@ -1,5 +1,8 @@
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import FloatingSettings from "./components/FloatingSettings";
+import Footer from "./components/Footer";
+import UIProvider from "./context/UIContext";
 
 export const metadata = {
   title: "Redora",
@@ -12,13 +15,20 @@ export default function RootLayout({ children }) {
       <body
         style={{
           margin: 0,
-          background: "#0b0b2b",
           fontFamily: "Arial",
         }}
       >
-        <Navbar />
+        <UIProvider>
+          <Navbar />
 
-        {children}
+          {children}
+
+          <div style={{ position: "relative", zIndex: 5 }}>
+  <Footer />
+</div>
+
+          <FloatingSettings />
+        </UIProvider>
       </body>
     </html>
   );
